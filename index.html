@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroWeather - Beautiful Forecast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C10.8954 2 10 2.89543 10 4V4.5C10 5.32843 9.32843 6 8.5 6C7.67157 6 7 5.32843 7 4.5V4C7 2.89543 6.10457 2 5 2C3.89543 2 3 2.89543 3 4V4.5C3 6.433 4.567 8 6.5 8H17.5C19.433 8 21 6.433 21 4.5V4C21 2.89543 20.1046 2 19 2C17.8954 2 17 2.89543 17 4V4.5C17 5.32843 16.3284 6 15.5 6C14.6716 6 14 5.32843 14 4.5V4C14 2.89543 13.1046 2 12 2Z" fill="currentColor"/>
+                    <path d="M6 10C4.34315 10 3 11.3431 3 13C3 14.6569 4.34315 16 6 16H18C19.6569 16 21 14.6569 21 13C21 11.3431 19.6569 10 18 10H6Z" fill="currentColor"/>
+                </svg>
+                <span>AeroWeather</span>
+            </div>
+        </header>
+
+        <main class="weather-card glass">
+            <div class="search-box">
+                <form id="search-form">
+                    <input type="text" id="city-input" placeholder="Enter a city name..." autocomplete="off" />
+                    <button type="submit" id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather...</p>
+            </div>
+
+            <div id="error-message" class="hidden">
+                <p>City not found. Please try again.</p>
+            </div>
+
+            <div id="weather-info" class="hidden">
+                <div class="weather-main">
+                    <h1 id="city-name">London</h1>
+                    <p id="country-name">United Kingdom</p>
+                    <div class="temp-container">
+                        <span id="temperature">22</span><span class="unit">°C</span>
+                    </div>
+                    <div class="weather-desc">
+                        <span id="weather-icon">☀️</span>
+                        <span id="weather-condition">Clear Sky</span>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item glass-light">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        <div class="detail-text">
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="wind-speed">12 km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item glass-light">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                        <div class="detail-text">
+                            <span class="label">Time</span>
+                            <span class="value" id="local-time">14:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
